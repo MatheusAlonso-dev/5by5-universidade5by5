@@ -1,0 +1,72 @@
+USE matricula
+GO
+
+CREATE OR ALTER TRIGGER TR_MatriculaStatus
+ON Matricula
+AFTER INSERT
+AS BEGIN
+	DECLARE @LastId INT;
+	
+	SELECT @LastId = ID FROM inserted
+	
+	UPDATE Matricula
+		SET [STATUS] = 'A'
+	WHERE ID = @LastId
+END
+
+SELECT * FROM Matricula
+
+INSERT INTO Matricula (ANO, SEMESTRE, FK_Aluno) VALUES(
+	2026, 2, 9876543
+)
+
+CREATE PROCEDURE SP_CadastrarMatricula
+	@pANO INT,
+	@pSEMESTRE INT,
+	@pFK_Aluno INT
+AS
+BEGIN
+	INSERT INTO Matricula (
+		ANO,
+		SEMESTRE,
+		FK_Aluno
+	)
+	VALUES(
+		@pANO,
+		@pSEMESTRE,
+		@pFK_Aluno
+	)
+END;
+CREATE TABLE [Log] (
+	ID INT NOT NULL IDENTITY(1,1),
+	DATAHORA DATETIME NOT NULL DEFAULT GETDATE(),
+	TABELA VARCHAR(20) NOT NULL,
+	ACAO VARCHAR(20) NOT NULL
+);
+
+ALTER TABLE [Log]
+ADD [IP] VARCHAR(15) NOT NULL DEFAULT cast(CONNECTIONPROPERTY('client_net_address') as varchar)
+
+ALTER TABLE [Log]
+ALTER COLUMN ACAO VARCHAR(MAX) NOT NULL
+GO
+
+CREATE OR ALTER TRIGGER TR_GerarLogInsert
+ON Aluno
+AFTER INSERT
+AS BEGIN
+	INSERT INTO [Log] (TABELA, ACAO) VALUES (
+		'dbo.Aluno', 'Inserido um novo aluno'
+	)
+END
+GO
+
+CREATE OR ALTER TRIGGER TR_GerarLogUpdate
+ON Aluno
+AFTER UPDATE
+AS BEGIN
+	INSERT INTO [Log] (TABELA, ACAO) VALUES (
+		'dbo.Aluno', 'Alterado o aluno RA: ' + cast((SELECT RA FROM inserted) as varchar)
+	)
+END
+GO

@@ -1,0 +1,22 @@
+use matricula
+
+EXEC SP_CadastrarAluno @pRA = 12345678,
+						@pNOME = 'Kauet',
+						@pCPF = '09876543211'
+
+EXEC SP_CadastrarAluno @pRA = 9876543,
+						@pNOME = 'Higor',
+						@pCPF = '09876543212',
+						@pTelefone = 1699998877,
+						@pTipoTelefone = 'Celular'
+
+
+SELECT * FROM Aluno
+WHERE CPF = '09876543211'
+
+UPDATE Aluno
+SET CPF = '3455678869'
+WHERE Nome = 'Higor'
+
+SELECT * FROM Aluno 
+FULL JOIN Telefone ON Aluno.RA = Telefone.FK_Aluno
