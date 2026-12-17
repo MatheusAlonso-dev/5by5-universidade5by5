@@ -59,6 +59,26 @@ namespace Universidade5by5.Repository
 
                 command.ExecuteNonQuery();
 
+                if (student.Phones.Any())
+                {
+                    string queryPhone = "SP_CadastrarTelefone";
+
+                    foreach (var phone in student.Phones)
+                    {
+                        SqlCommand commandPhone = new SqlCommand(queryPhone, Connection);
+
+                        commandPhone.CommandType = CommandType.StoredProcedure;
+
+                        commandPhone.Parameters.AddWithValue("@pRA", student.RA);
+                        commandPhone.Parameters.AddWithValue("@pTipo", phone.Type);
+                        commandPhone.Parameters.AddWithValue("@pTelefone", phone.Number);
+
+                        commandPhone.ExecuteNonQuery();
+
+                    }
+
+                }
+
                 return true;
 
             }
@@ -70,5 +90,45 @@ namespace Universidade5by5.Repository
                 Connection.Close();
             }
         }
+
+        public bool UpdateStudentProcedure(Student student)
+        {
+            try
+            {
+                Connection.Open();
+
+                string query = "SP_atualizar_aluno";
+
+                SqlCommand command = new SqlCommand(query, Connection);
+
+                command.CommandType = CommandType.StoredProcedure;
+
+                command.Parameters.AddWithValue("@pRA", student.RA);
+
+                if(student.CPF != null)
+                {
+                    command.Parameters.AddWithValue("@pNovoCPF", student.CPF);
+                }
+
+                if(student.Name != null)
+                {
+                    command.Parameters.AddWithValue("@pNovoNome", student.Name);
+                }
+
+                command.ExecuteNonQuery();
+
+                return true;
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine(ex.Message);
+                return false;
+            }
+            finally
+            {
+                Connection.Close();
+            }
+        }
+
     }
 }

@@ -1,4 +1,4 @@
-use matricula
+use Matheus_Alonso_Universidade5by5
 
 EXEC SP_CadastrarAluno @pRA = 12345678,
 						@pNOME = 'Kauet',

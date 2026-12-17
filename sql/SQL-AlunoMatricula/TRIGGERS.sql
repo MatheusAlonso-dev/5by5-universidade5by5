@@ -1,4 +1,4 @@
-USE matricula
+use Matheus_Alonso_Universidade5by5
 GO
 
 CREATE OR ALTER TRIGGER TR_MatriculaStatus

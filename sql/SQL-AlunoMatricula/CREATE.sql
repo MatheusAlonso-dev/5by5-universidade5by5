@@ -1,6 +1,6 @@
-create database matricula
+create database Matheus_Alonso_Universidade5by5
 
-use matricula
+use Matheus_Alonso_Universidade5by5
 
 CREATE TABLE Aluno (
 	RA INT NOT NULL PRIMARY KEY,
@@ -20,6 +20,25 @@ ALTER TABLE Telefone ADD
 	 FK_Aluno INT NOT NULL,
 	 CONSTRAINT FK_Telefone_Aluno FOREIGN KEY (FK_Aluno) 
 	 REFERENCES Aluno(RA);
+
+-- Remover a chave primária atual
+ALTER TABLE Telefone
+DROP CONSTRAINT PK_Telefone;
+
+ALTER TABLE Telefone
+DROP CONSTRAINT fK_Telefone_aluno;
+
+ALTER TABLE Telefone
+ADD CONSTRAINT PK_Telefone
+PRIMARY KEY (NUMERO, TIPO, FK_Aluno);
+
+ALTER TABLE Telefone
+ALTER COLUMN numero VARCHAR(13) NOT NULL;
+
+ALTER TABLE Telefone
+ALTER COLUMN fk_aluno VARCHAR(13) NOT NULL;
+
+
 
 CREATE TABLE Matricula (
 	ID INT NOT NULL IDENTITY(1,1),
