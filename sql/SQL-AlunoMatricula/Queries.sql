@@ -21,4 +21,13 @@ WHERE Nome = 'Higor'
 SELECT * FROM Aluno 
 FULL JOIN Telefone ON Aluno.RA = Telefone.FK_Aluno
 
+SELECT * FROM Aluno 
+FULL JOIN Matricula ON Aluno.RA = Matricula.FK_Aluno
+
 select * from Disciplina
+
+select * from DisciplinaMatricula
+
+select * from Matricula
+
+select * from Telefone

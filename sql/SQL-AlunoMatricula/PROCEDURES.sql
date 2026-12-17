@@ -174,3 +174,47 @@ begin
 	delete Disciplina
 	where SIGLA = @pSigla
 end;
+go
+
+--procedure para criar matricula
+create or alter procedure SP_cadastrar_matricula
+	@pAno int,
+	@pSemestre int,
+	@pFK_Aluno int
+as
+begin
+	insert into Matricula(ANO,SEMESTRE,[STATUS],FK_Aluno)
+	values(@pAno, @pSemestre,'A',@pFK_Aluno)
+end;
+go
+
+--procedure para atualizar matricula
+create or alter procedure SP_update_matricula
+	@pID int = null,
+	@pNovoAno int = null,
+	@pNovoSemestre int = null,
+	@pNovoStatus char(1) = null
+as
+begin
+	if @pNovoAno != -1
+	begin
+		update Matricula
+		set ANO = @pNovoAno
+		where ID = @pID
+	end;
+
+	if @pNovoSemestre != -1
+	begin
+		update Matricula
+		set SEMESTRE = @pNovoSemestre
+		where ID = @pID
+	end;
+
+	if @pNovoStatus != char(0)
+	begin
+		update Matricula
+		set [STATUS] = @pNovoStatus
+		where ID = @pID
+	end;	
+end;
+
