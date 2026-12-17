@@ -128,5 +128,34 @@ namespace Universidade5by5.Repository
                 Connection.Close();
             }
         }
+
+        public bool SelectPhones()
+        {
+            try{
+                Connection.Open();
+                string query = "SELECT * FROM Telefone";
+
+                SqlCommand command = new SqlCommand(query, Connection);
+                                
+                SqlDataReader reader = command.ExecuteReader();
+
+                List<Phone> list = new List<Phone>();
+                while (reader.Read())
+                {
+                    Console.WriteLine($"Phone: {reader[0]}\nType: {reader[1]}\nStudent RA: {reader[2]}");
+                }
+                return true;
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine(ex.Message);
+                return false;
+            }
+            finally
+            {
+                Connection.Close();
+            }
+        }
+
     }
 }
