@@ -130,5 +130,34 @@ namespace Universidade5by5.Repository
             }
         }
 
+        public bool DeleteStudent(int ra)
+        {
+            try{
+                Connection.Open();
+
+                string query = "SP_deletar_aluno";
+
+                SqlCommand command = new SqlCommand(query, Connection);
+
+                command.CommandType= CommandType.StoredProcedure;
+
+                command.Parameters.AddWithValue("@pRA", ra);
+
+                command.ExecuteNonQuery();
+
+                return true;
+
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine(ex.Message);
+                return false;
+            }
+            finally
+            {
+                Connection.Close();
+            }
+        }
+
     }
 }

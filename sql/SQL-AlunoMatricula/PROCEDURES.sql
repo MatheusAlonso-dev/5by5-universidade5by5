@@ -40,6 +40,16 @@ begin
 end;
 go
 
+--procedure para deletar aluno
+create or alter procedure SP_deletar_aluno
+	@pRA int
+as
+begin
+	delete aluno
+	where RA = @pRA
+end;
+go
+
 --procedure para cadastrar telefone
 create or alter procedure SP_CadastrarTelefone
 	@pTelefone varchar(13),
@@ -90,6 +100,7 @@ begin
 end;
 go
 
+--procedure para deletar telefone
 create or alter procedure SP_deletar_telefone
 	@pFKAluno int,
 	@pTipo varchar(20),

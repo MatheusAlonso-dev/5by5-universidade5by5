@@ -4,12 +4,6 @@ using Universidade5by5.Repository;
 Console.WriteLine("Hello, World!");
 
 
-Phone tel = new("111111111116","tel update");
+StudentRepository studentRepository = new StudentRepository();
 
-List<Phone> listaTelefone = new List<Phone>();
-
-listaTelefone.Add(tel);
-
-PhoneRepository phoneRepository = new PhoneRepository();
-
-phoneRepository.DeletePhone(11112,listaTelefone);
+studentRepository.DeleteStudent(789456);
