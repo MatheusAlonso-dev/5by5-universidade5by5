@@ -110,3 +110,67 @@ begin
 	delete Telefone
 	where NUMERO = @pNumero and TIPO = @PTipo and FK_Aluno = @pFKAluno
 end;
+go
+
+--procedure para inserir disciplina
+create or alter procedure SP_cadastrar_disciplina
+	@pSigla char(2),
+	@pNome varchar(20),
+	@pEmenta varchar(20),
+	@pCargaHoraria int
+as
+begin
+	insert into Disciplina(SIGLA, NOME, EMENTA, CARGA_HORARIA)
+	values(@pSigla, @pNome, @pEmenta, @pCargaHoraria)
+end;
+go
+
+--procedure para alterar disciplina
+create or alter procedure SP_atualizar_disciplina
+	@pSigla char(2),
+
+	@pNovaSigla char(2) = null,
+	@pNovoNome varchar(20) = null,
+	@pNovaEmenta varchar(20) = null,
+	@pNovaCargaHoraria int = null
+as
+begin
+	if @pNovaSigla is not null
+	begin
+		update Disciplina
+		set SIGLA = @pNovaSigla
+		where SIGLA = @pSigla
+	end;
+
+	if @pNovoNome is not null
+	begin
+		update Disciplina
+		set NOME = @pNovoNome
+		where SIGLA = @pSigla
+	end;
+
+	if @pNovaEmenta is not null
+	begin
+		update Disciplina
+		set EMENTA = @pNovaEmenta
+		where SIGLA = @pSigla
+	end;
+
+	if @pNovaCargaHoraria != -1
+	begin
+		update Disciplina
+		set CARGA_HORARIA = @pNovaCargaHoraria
+		where SIGLA = @pSigla
+	end;
+	
+end;
+go
+
+--procedure para deletar disciplina
+create or alter procedure SP_deletar_disciplina
+	@pSigla char(2)
+as
+begin
+	delete Disciplina
+	where SIGLA = @pSigla
+end;

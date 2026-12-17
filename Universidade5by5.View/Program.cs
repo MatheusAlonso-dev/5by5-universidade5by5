@@ -4,6 +4,10 @@ using Universidade5by5.Repository;
 Console.WriteLine("Hello, World!");
 
 
-StudentRepository studentRepository = new StudentRepository();
+DisciplineRepository disciplineRepository = new DisciplineRepository();
 
-studentRepository.DeleteStudent(789456);
+Discipline discipline = new("TS","teste","teste delete",12);
+
+//disciplineRepository.InsertDiscipline(discipline);
+
+disciplineRepository.DeleteDiscipline("asasas");
