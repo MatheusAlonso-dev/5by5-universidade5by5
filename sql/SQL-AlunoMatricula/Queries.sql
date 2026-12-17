@@ -23,6 +23,7 @@ FULL JOIN Telefone ON Aluno.RA = Telefone.FK_Aluno
 
 SELECT * FROM Aluno 
 FULL JOIN Matricula ON Aluno.RA = Matricula.FK_Aluno
+full join DisciplinaMatricula on Matricula.ID = DisciplinaMatricula.FK_Matricula
 
 select * from Disciplina
 

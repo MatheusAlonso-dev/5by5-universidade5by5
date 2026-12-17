@@ -24,15 +24,67 @@ namespace Universidade5by5.Repository
                 Connection.Open();
                 string query = "SP_cadastrar_matricula";
 
-                SqlCommand command = new SqlCommand(query, Connection);
+                int idMatricula = 0;
 
-                command.CommandType = CommandType.StoredProcedure;
+                List<string> PKdisciplinas = new List<string>();
 
-                command.Parameters.AddWithValue("@pAno", registration.Ano);
-                command.Parameters.AddWithValue("@pSemestre", registration.Semestre);
-                command.Parameters.AddWithValue("@pFK_Aluno", registration.FK_Aluno);
+                using (SqlCommand command = new SqlCommand(query, Connection))
+                {
 
-                command.ExecuteNonQuery();
+                    command.CommandType = CommandType.StoredProcedure;
+
+                    command.Parameters.AddWithValue("@pAno", registration.Ano);
+                    command.Parameters.AddWithValue("@pSemestre", registration.Semestre);
+                    command.Parameters.AddWithValue("@pFK_Aluno", registration.FK_Aluno);
+
+                    command.ExecuteNonQuery();
+
+                }
+
+                query = "SELECT id FROM matricula where ano = @pAno and semestre = @pSemestre and fk_aluno = @pFk_aluno";
+
+                using (SqlCommand command = new SqlCommand(query, Connection))
+                {
+                    command.Parameters.AddWithValue("@pAno", registration.Ano);
+                    command.Parameters.AddWithValue("@pSemestre", registration.Semestre);
+                    command.Parameters.AddWithValue("@pFk_aluno", registration.FK_Aluno);
+
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            idMatricula = Convert.ToInt32(reader[0]);
+                        }
+                    }
+
+
+                }
+
+                query = "SELECT sigla FROM disciplina";
+
+                using (SqlCommand command = new SqlCommand(query, Connection))
+                using (SqlDataReader reader = command.ExecuteReader())
+                { 
+                    while (reader.Read())
+                    {
+                        PKdisciplinas.Add(reader[0].ToString());
+                    }
+                }
+
+
+                foreach(var item in PKdisciplinas)
+                {
+                    query = "SP_cadastrar_disciplina_matricula";
+                    using (SqlCommand command = new SqlCommand(query, Connection))
+                    {
+                        command.CommandType = CommandType.StoredProcedure;
+
+                        command.Parameters.AddWithValue("@pSiglaDisciplina", item);
+                        command.Parameters.AddWithValue("@pIdMatricula", idMatricula);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
 
                 return true;
             }

@@ -4,6 +4,8 @@ using Universidade5by5.Repository;
 Console.WriteLine("Hello, World!");
 
 
-PhoneRepository phoneRepository = new PhoneRepository();
+Registration registration = new Registration(2005,3,11113);
 
-phoneRepository.SelectPhones();
+RegistrationRepository registrationRepository = new();
+
+registrationRepository.InsertRegistration(registration);

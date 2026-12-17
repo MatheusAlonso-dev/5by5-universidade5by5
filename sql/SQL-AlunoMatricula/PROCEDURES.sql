@@ -217,4 +217,16 @@ begin
 		where ID = @pID
 	end;	
 end;
+go
 
+--procedure cadastrar disciplina matricula
+create or alter procedure SP_cadastrar_disciplina_matricula
+	@pSiglaDisciplina char(2),
+	@pIdMatricula int
+as
+begin
+	insert into DisciplinaMatricula(FK_Disciplina,FK_Matricula)
+	values(@pSiglaDisciplina,@pIdMatricula)
+end;
+
+--
