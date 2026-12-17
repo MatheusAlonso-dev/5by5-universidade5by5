@@ -4,10 +4,12 @@ using Universidade5by5.Repository;
 Console.WriteLine("Hello, World!");
 
 
-Phone telbefore = new("111111111113","Celular");
-Phone telafter = new("111111111116", "tel update");
+Phone tel = new("111111111116","tel update");
 
+List<Phone> listaTelefone = new List<Phone>();
+
+listaTelefone.Add(tel);
 
 PhoneRepository phoneRepository = new PhoneRepository();
 
-phoneRepository.UpdatePhone(11112,telbefore,telafter);
+phoneRepository.DeletePhone(11112,listaTelefone);

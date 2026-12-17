@@ -88,3 +88,14 @@ begin
 	end;
 	
 end;
+go
+
+create or alter procedure SP_deletar_telefone
+	@pFKAluno int,
+	@pTipo varchar(20),
+	@pNumero varchar(13)
+as
+begin
+	delete Telefone
+	where NUMERO = @pNumero and TIPO = @PTipo and FK_Aluno = @pFKAluno
+end;

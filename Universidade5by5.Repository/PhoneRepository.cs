@@ -87,5 +87,46 @@ namespace Universidade5by5.Repository
                 Connection.Close();
             }
         }
+
+        public bool DeletePhone(int ra, List<Phone> phones)
+        {
+            try
+            {
+                Connection.Open();
+                if (phones.Any())
+                {
+                    string query = "SP_deletar_telefone";
+                    foreach (var phone in phones)
+                    {
+                        SqlCommand command = new SqlCommand(query, Connection);
+
+                        command.CommandType = CommandType.StoredProcedure;
+
+                        command.Parameters.AddWithValue("@pFKAluno", ra);
+                        command.Parameters.AddWithValue("@pTipo", phone.Type);
+                        command.Parameters.AddWithValue("@pNumero", phone.Number);
+
+                        command.ExecuteNonQuery();
+
+                    }
+
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine(ex.Message);
+                return false;
+            }
+            finally
+            {
+                Connection.Close();
+            }
+        }
     }
 }
