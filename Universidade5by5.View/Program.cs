@@ -4,8 +4,6 @@ using Universidade5by5.Repository;
 Console.WriteLine("Hello, World!");
 
 
-Registration registration = new Registration(2005,3,11113);
+DisciplineRegistrationRepository disciplineRegistrationRepository = new();
 
-RegistrationRepository registrationRepository = new();
-
-registrationRepository.InsertRegistration(registration);
+disciplineRegistrationRepository.UpdateGrade1(2,8);

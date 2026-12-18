@@ -228,5 +228,103 @@ begin
 	insert into DisciplinaMatricula(FK_Disciplina,FK_Matricula)
 	values(@pSiglaDisciplina,@pIdMatricula)
 end;
+go
 
---
+--trigger para inserir notas
+
+create or alter trigger tr_atualiza_disciplina_matricula
+on DisciplinaMatricula
+after update
+as
+begin
+
+    if update(faltas)
+    begin
+        exec SP_verifica_reprovacao_faltas;
+    end;
+
+
+    if update(nota1) or update(nota2) or update(sub)
+    begin
+
+        update DisciplinaMatricula
+        set media_final =
+            case
+                when inserted.sub is null
+                     and (inserted.nota1 is null or inserted.nota2 is null)
+                    then null
+
+                when inserted.sub is null
+                    then round((inserted.nota1 + inserted.nota2) / 2.0, 1)
+
+                when inserted.nota1 is null
+                    then round((inserted.sub + inserted.nota2) / 2.0, 1)
+
+                when inserted.nota2 is null
+                    then round((inserted.nota1 + inserted.sub) / 2.0, 1)
+
+                when inserted.nota1 <= inserted.nota2
+                    then round((inserted.sub + inserted.nota2) / 2.0, 1)
+
+                else
+                    round((inserted.nota1 + inserted.sub) / 2.0, 1)
+
+            end
+
+        from dbo.DisciplinaMatricula
+        inner join inserted
+            on DisciplinaMatricula.id = inserted.id;
+
+        exec SP_atualiza_situacao_aluno;
+
+    end;
+end;
+go
+
+
+--procedure verificar faltas
+
+create or alter procedure SP_verifica_reprovacao_faltas
+as
+begin
+    update disciplinamatricula
+    set situacao = 'reprovado'
+    from disciplinamatricula
+    inner join disciplina
+        on disciplinamatricula.fk_disciplina = disciplina.sigla
+    where disciplinamatricula.faltas > (disciplina.carga_horaria * 0.25);
+end;
+go
+
+--procedure para atualizar situação
+
+create or alter procedure SP_atualiza_situacao_aluno
+as
+begin
+    update DisciplinaMatricula
+    set situacao =
+        case
+            when DisciplinaMatricula.faltas > (Disciplina.carga_horaria * 0.25)
+                then 'reprovado'
+
+            when DisciplinaMatricula.media_final is null
+                then DisciplinaMatricula.situacao
+
+            when DisciplinaMatricula.media_final >= 6.0
+                then 'aprovado'
+
+			when DisciplinaMatricula.media_final >= 5.0
+                then 'recuperacao'
+
+            else 'reprovado'
+        end
+
+    from DisciplinaMatricula
+    inner join Disciplina
+        on DisciplinaMatricula.fk_disciplina = Disciplina.sigla
+    where DisciplinaMatricula.media_final is not null
+       or DisciplinaMatricula.faltas > (Disciplina.carga_horaria * 0.25);
+end;
+
+
+
